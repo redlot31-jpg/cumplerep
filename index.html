@@ -107,53 +107,28 @@
       padding: 8px 18px;
       font-size: 0.78rem;
       font-weight: 600;
-      margin-bottom: -10px;
+      margin-bottom: 4px;
       z-index: 2;
       box-shadow: 2px 2px 0px var(--tinta);
     }
 
+    /* Las imágenes SVG ya incluyen su propio círculo rosa.
+       Medidas del SVG: viewBox 0 0 310 385 (proporción 4:5) */
     .circulo-img {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background-color: var(--rosa-circulo);
-      border: var(--borde);
+      width: 155px;
+      aspect-ratio: 310 / 385;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      overflow: hidden;
       font-size: 0.75rem;
       font-weight: 600;
-      padding: 10px;
     }
 
     .circulo-img img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-    }
-
-    /* Variante: la imagen sobresale del círculo (paso 1) */
-    .avatar-box.pop .globo-texto {
-      margin-bottom: 36px;
-    }
-
-    .avatar-box.pop .circulo-img {
-      position: relative;
-      overflow: visible;
-      padding: 0;
-    }
-
-    .avatar-box.pop .circulo-img img {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: auto;
-      height: 125%;
-      max-width: 90%;
       object-fit: contain;
-      object-position: bottom;
+      display: block;
     }
 
     /* Tipografía */
@@ -462,18 +437,18 @@
 
     @media (max-width: 380px) {
       h1 { font-size: 1.7rem; }
-      .circulo-img { width: 130px; height: 130px; }
+      .circulo-img { width: 135px; }
       .btn { padding: 12px 16px; }
     }
 
     @media (min-width: 768px) {
       h1 { font-size: 2.4rem; }
       .subtitulo { font-size: 1rem; }
-      .circulo-img { width: 170px; height: 170px; }
+      .circulo-img { width: 175px; }
     }
 
     @media (max-height: 640px) {
-      .circulo-img { width: 100px; height: 100px; }
+      .circulo-img { width: 110px; }
       .subtitulo { margin-bottom: 14px; }
     }
   </style>
@@ -482,18 +457,17 @@
 
   <header>
     <span>♥ una cita.</span>
-    <span class="badge-top">EDICIÓN CUMPLEAÑOS</span>
+    <span class="badge-top">EDICIÓN ESPECIAL</span>
   </header>
 
   <main>
     <!-- PASO 1: LA PREGUNTA -->
     <section id="paso-1" class="paso activo">
-      <div class="avatar-box pop">
+      <div class="avatar-box">
         <div class="globo-texto" id="globo-p1">Tengo algo que preguntarte...</div>
         <div class="circulo-img">
-          <img src="imagen1.svg" alt="Personaje"
-               onerror="this.style.display='none'; document.getElementById('placeholder-img-1').style.display='inline';">
-          <span id="placeholder-img-1" style="display:none;">[Tu Imagen 1 aquí]</span>
+          <img src="imagen1.svg" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+          <span style="display:none;">[imagen1.svg]</span>
         </div>
       </div>
       <div class="eyebrow">01 / LA PREGUNTA</div>
@@ -512,8 +486,8 @@
       <div class="avatar-box">
         <div class="globo-texto">¡Sabía que dirías que sí!</div>
         <div class="circulo-img">
-          <!-- REEMPLAZA CON TU IMAGEN 2 -->
-          <span>[Tu Imagen 2 aquí]</span>
+          <img src="imagen2.svg" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+          <span style="display:none;">[imagen2.svg]</span>
         </div>
       </div>
       <div class="eyebrow">02 / EL DÍA</div>
@@ -537,8 +511,8 @@
       <div class="avatar-box">
         <div class="globo-texto">Mi mejor plan eres tú.</div>
         <div class="circulo-img">
-          <!-- REEMPLAZA CON TU IMAGEN 3 -->
-          <span>[Tu Imagen 3 aquí]</span>
+          <img src="imagen3.svg" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+          <span style="display:none;">[imagen3.svg]</span>
         </div>
       </div>
       <div class="eyebrow">03 / EL PLAN</div>
@@ -591,8 +565,8 @@
       <div class="avatar-box">
         <div class="globo-texto">Nos vemos muy pronto.</div>
         <div class="circulo-img">
-          <!-- REEMPLAZA CON TU IMAGEN 4 -->
-          <span>[Tu Imagen 4 aquí]</span>
+          <img src="imagen4.svg" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+          <span style="display:none;">[imagen4.svg]</span>
         </div>
       </div>
       <div class="eyebrow">¡ES UN SÍ!</div>
@@ -670,7 +644,7 @@
     let fechaElegida = "";
     let planesElegidos = [];
     // Pega aquí la URL de tu Apps Script (termina en /exec)
-    const URL_SCRIPT = "https://script.google.com/macros/s/AKfycby6iT6tY4rl64IcDiF6_0h1FCwPLIrrPgGkk4jke89Kje4s0ZIuHTYVBysbxV_l_s8/exec";
+    const URL_SCRIPT = "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT";
     const DIAS_DISPONIBLES = [19, 20]; // Diciembre 2026
 
     function irAPaso(num) {
