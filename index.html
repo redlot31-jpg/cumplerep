@@ -133,6 +133,29 @@
       object-fit: cover;
     }
 
+    /* Variante: la imagen sobresale del círculo (paso 1) */
+    .avatar-box.pop .globo-texto {
+      margin-bottom: 36px;
+    }
+
+    .avatar-box.pop .circulo-img {
+      position: relative;
+      overflow: visible;
+      padding: 0;
+    }
+
+    .avatar-box.pop .circulo-img img {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: auto;
+      height: 125%;
+      max-width: 90%;
+      object-fit: contain;
+      object-position: bottom;
+    }
+
     /* Tipografía */
     .eyebrow {
       font-size: 0.7rem;
@@ -465,11 +488,12 @@
   <main>
     <!-- PASO 1: LA PREGUNTA -->
     <section id="paso-1" class="paso activo">
-      <div class="avatar-box">
+      <div class="avatar-box pop">
         <div class="globo-texto" id="globo-p1">Tengo algo que preguntarte...</div>
         <div class="circulo-img">
-          <!-- REEMPLAZA ESTE TEXTO CON: <img src="TU_URL_IMAGEN_1" alt="Personaje"> -->
-          <span id="placeholder-img-1">[Tu Imagen 1 aquí]</span>
+          <img src="imagen1.svg" alt="Personaje"
+               onerror="this.style.display='none'; document.getElementById('placeholder-img-1').style.display='inline';">
+          <span id="placeholder-img-1" style="display:none;">[Tu Imagen 1 aquí]</span>
         </div>
       </div>
       <div class="eyebrow">01 / LA PREGUNTA</div>
@@ -645,6 +669,8 @@
     // --- NAVEGACIÓN ENTRE PASOS ---
     let fechaElegida = "";
     let planesElegidos = [];
+    // Pega aquí la URL de tu Apps Script (termina en /exec)
+    const URL_SCRIPT = "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT";
     const DIAS_DISPONIBLES = [19, 20]; // Diciembre 2026
 
     function irAPaso(num) {
@@ -660,9 +686,7 @@
         document.getElementById('resumen-plan').textContent = planesElegidos.join(', ');
         
         // Guarda automáticamente en tu Google Sheet
-        if (typeof google !== 'undefined' && google.script && google.script.run) {
-          google.script.run.guardarCita(fechaElegida, planesElegidos.join(', '));
-        }
+        enviarRespuesta();
       }
     }
 
@@ -752,6 +776,23 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
       });
     });
+
+    function enviarRespuesta() {
+      if (!URL_SCRIPT.startsWith('http')) {
+        console.warn('Falta configurar URL_SCRIPT: la respuesta no se guardó.');
+        return;
+      }
+      fetch(URL_SCRIPT, {
+        method: 'POST',
+        mode: 'no-cors', // evita problemas de CORS con Apps Script
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          fecha: fechaElegida,
+          plan: planesElegidos.join(', '),
+          intentosNo: intentosNo
+        })
+      }).catch(err => console.error('No se pudo guardar:', err));
+    }
 
     function reiniciar() {
       btnNo.style.transform = 'none';
