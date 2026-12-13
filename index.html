@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6EFE6">
+  <title>Una Invitación Especial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-crema: #F6EFE6;
+      --tinta: #2B2523;
+      --vino: #B8294B;
+      --vino-hover: #9E203E;
+      --rosa-circulo: #F3B6D3;
+      --ticket-amarillo: #F3CA52;
+      --card-lila: #EAE0F5;
+      --card-azul: #DCEBFA;
+      --card-crema: #FBF0D9;
+      --card-menta: #DEF2E3;
+      --card-rosa: #FADEE2;
+      --borde: 2px solid var(--tinta);
+      --sombra: 3px 3px 0px var(--tinta);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-crema);
+      color: var(--tinta);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      overflow-x: hidden;
+    }
+
+    /* Encabezado */
+    header {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .badge-top {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: var(--borde);
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #FFF;
+    }
+
+    /* Contenedor principal */
+    main {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+      margin: auto 0;
+      padding: 16px 0;
+    }
+
+    .paso {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .paso.activo {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Contenedor de imagen / personaje */
+    .avatar-box {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .globo-texto {
+      background: #FFF;
+      border: var(--borde);
+      border-radius: 50%;
+      padding: 8px 18px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: -10px;
+      z-index: 2;
+      box-shadow: 2px 2px 0px var(--tinta);
+    }
+
+    .circulo-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background-color: var(--rosa-circulo);
+      border: var(--borde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 10px;
+    }
+
+    .circulo-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Tipografía */
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      opacity: 0.85;
+      margin-bottom: 24px;
+    }
+
+    /* Botones */
+    .botones-pregunta {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 56px;
+    }
+
+    .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 24px;
+      min-height: 48px;
+      touch-action: manipulation;
+      border-radius: 12px;
+      border: var(--borde);
+      box-shadow: var(--sombra);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--tinta);
+    }
+
+    .btn-si {
+      background-color: var(--vino);
+      color: #FFF;
+      flex: 1;
+      max-width: 240px;
+    }
+
+    .btn-si:hover {
+      background-color: var(--vino-hover);
+    }
+
+    .btn-no {
+      background-color: #EAE4DC;
+      color: var(--tinta);
+      min-width: 85px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 10;
+    }
+
+    .btn-full {
+      width: 100%;
+      margin-top: 18px;
+      background-color: #E6DFD5;
+      color: var(--tinta);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .btn-full.listo {
+      background-color: var(--vino);
+      color: #FFF;
+    }
+
+    /* Calendario (Paso 2) */
+    .calendario-card {
+      background: #EFE8DE;
+      border: var(--borde);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--sombra);
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .cal-nav {
+      background: var(--rosa-circulo);
+      border: var(--borde);
+      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cal-nav:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .cal-dia-nombre {
+      font-weight: 700;
+      opacity: 0.6;
+      padding-bottom: 4px;
+    }
+
+    .cal-dia {
+      padding: 10px 0;
+      min-height: 40px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-dia.disponible {
+      cursor: pointer;
+      background: #FFF;
+      border-color: var(--tinta);
+    }
+
+    .cal-dia.deshabilitado {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    @media (hover: hover) {
+      .cal-dia.disponible:hover {
+        background: var(--rosa-circulo);
+      }
+    }
+
+    .cal-dia.disponible.seleccionado {
+      background-color: var(--vino);
+      color: #FFF;
+      border-color: var(--tinta);
+    }
+
+    /* Opciones de Plan (Paso 3) */
+    .lista-planes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .plan-item {
+      border: var(--borde);
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-height: 56px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      box-shadow: 2px 2px 0px var(--tinta);
+      transition: transform 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (hover: hover) {
+      .plan-item:hover {
+        transform: translateX(3px);
+      }
+    }
+
+    .plan-item > div { flex: 1; }
+
+    .check {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border: var(--borde);
+      border-radius: 8px;
+      background: #FFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    .plan-item.seleccionado .check {
+      background: var(--vino);
+    }
+
+    .plan-item.seleccionado .check::after {
+      content: "✓";
+    }
+
+    .plan-item.seleccionado {
+      outline: 3px solid var(--vino);
+    }
+
+    .plan-titulo {
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .plan-desc {
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    /* Ticket Final (Paso 4) */
+    .ticket {
+      background-color: var(--ticket-amarillo);
+      border: var(--borde);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--sombra);
+      text-align: left;
+      position: relative;
+    }
+
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border-bottom: 1.5px dashed var(--tinta);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ticket-dato {
+      margin-bottom: 12px;
+    }
+
+    .ticket-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.75;
+    }
+
+    .ticket-valor {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    /* Indicador de pasos inferior */
+    footer {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--tinta);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      background: transparent;
+    }
+
+    .dot.activo {
+      background: var(--vino);
+      color: #FFF;
+    }
+
+    @media (max-width: 380px) {
+      h1 { font-size: 1.7rem; }
+      .circulo-img { width: 130px; height: 130px; }
+      .btn { padding: 12px 16px; }
+    }
+
+    @media (min-width: 768px) {
+      h1 { font-size: 2.4rem; }
+      .subtitulo { font-size: 1rem; }
+      .circulo-img { width: 170px; height: 170px; }
+    }
+
+    @media (max-height: 640px) {
+      .circulo-img { width: 100px; height: 100px; }
+      .subtitulo { margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span>♥ una cita.</span>
+    <span class="badge-top">EDICIÓN ESPECIAL</span>
+  </header>
+
+  <main>
+    <!-- PASO 1: LA PREGUNTA -->
+    <section id="paso-1" class="paso activo">
+      <div class="avatar-box">
+        <div class="globo-texto" id="globo-p1">Tengo algo que preguntarte...</div>
+        <div class="circulo-img">
+          <!-- REEMPLAZA ESTE TEXTO CON: <img src="TU_URL_IMAGEN_1" alt="Personaje"> -->
+          <span id="placeholder-img-1">[Tu Imagen 1 aquí]</span>
+        </div>
+      </div>
+      <div class="eyebrow">01 / LA PREGUNTA</div>
+      <h1>¿Quieres salir conmigo?</h1>
+      <p class="subtitulo">Una pequeña invitación.<br>Un plan muy bonito, si es contigo.</p>
+      
+      <div class="botones-pregunta">
+        <button class="btn btn-si" onclick="irAPaso(2)">¡Sí, quiero! ♡</button>
+        <button class="btn btn-no" id="btn-no">No</button>
+      </div>
+      <p id="mensaje-esquive" style="font-size: 0.75rem; margin-top: 12px; opacity: 0.7;">Pista: la respuesta bonita es rosa.</p>
+    </section>
+
+    <!-- PASO 2: EL DÍA -->
+    <section id="paso-2" class="paso">
+      <div class="avatar-box">
+        <div class="globo-texto">¡Sabía que dirías que sí!</div>
+        <div class="circulo-img">
+          <!-- REEMPLAZA CON TU IMAGEN 2 -->
+          <span>[Tu Imagen 2 aquí]</span>
+        </div>
+      </div>
+      <div class="eyebrow">02 / EL DÍA</div>
+      <h1>Elige un día.<br>Yo llevo la ilusión.</h1>
+      <p class="subtitulo">Por ahora tengo libres el 19 y el 20 de diciembre. ¿Cuál prefieres?</p>
+
+      <div class="calendario-card">
+        <div class="cal-header">
+          <button class="cal-nav" onclick="cambiarMes(-1)" disabled aria-label="Mes anterior">‹</button>
+          <span id="mes-anio">Diciembre 2026</span>
+          <button class="cal-nav" onclick="cambiarMes(1)" disabled aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="cal-grid" id="grid-calendario"></div>
+      </div>
+
+      <button class="btn btn-full" id="btn-continuar-fecha" onclick="irAPaso(3)" disabled>Continuar →</button>
+    </section>
+
+    <!-- PASO 3: EL PLAN -->
+    <section id="paso-3" class="paso">
+      <div class="avatar-box">
+        <div class="globo-texto">Mi mejor plan eres tú.</div>
+        <div class="circulo-img">
+          <!-- REEMPLAZA CON TU IMAGEN 3 -->
+          <span>[Tu Imagen 3 aquí]</span>
+        </div>
+      </div>
+      <div class="eyebrow">03 / EL PLAN</div>
+      <h1>¿Qué te gustaría hacer?</h1>
+      <p class="subtitulo">Puedes marcar todas las que quieras.</p>
+
+      <div class="lista-planes">
+        <div class="plan-item" role="checkbox" aria-checked="false" tabindex="0" style="background: var(--card-lila);" onclick="seleccionarPlan(this, 'Cena romántica')">
+          <span>🍷</span>
+          <div>
+            <div class="plan-titulo">Cena romántica</div>
+            <div class="plan-desc">Mesa para dos</div>
+          </div>
+        </div>
+        <div class="plan-item" role="checkbox" aria-checked="false" tabindex="0" style="background: var(--card-azul);" onclick="seleccionarPlan(this, 'Noche de cine')">
+          <span>🎬</span>
+          <div>
+            <div class="plan-titulo">Noche de cine</div>
+            <div class="plan-desc">Tú eliges la película</div>
+          </div>
+        </div>
+        <div class="plan-item" role="checkbox" aria-checked="false" tabindex="0" style="background: var(--card-crema);" onclick="seleccionarPlan(this, 'Café y paseo')">
+          <span>☕</span>
+          <div>
+            <div class="plan-titulo">Café y paseo</div>
+            <div class="plan-desc">Sin mirar el reloj</div>
+          </div>
+        </div>
+        <div class="plan-item" role="checkbox" aria-checked="false" tabindex="0" style="background: var(--card-menta);" onclick="seleccionarPlan(this, 'Picnic')">
+          <span>🧺</span>
+          <div>
+            <div class="plan-titulo">Picnic</div>
+            <div class="plan-desc">Un rato al aire libre</div>
+          </div>
+        </div>
+        <div class="plan-item" role="checkbox" aria-checked="false" tabindex="0" style="background: var(--card-rosa);" onclick="seleccionarPlan(this, 'Sorpréndeme')">
+          <span>✨</span>
+          <div>
+            <div class="plan-titulo">Sorpréndeme</div>
+            <div class="plan-desc">Confío en ti</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-full" id="btn-continuar-plan" onclick="irAPaso(4)" disabled>¡Hecho! →</button>
+    </section>
+
+    <!-- PASO 4: TICKET FINAL -->
+    <section id="paso-4" class="paso">
+      <div class="avatar-box">
+        <div class="globo-texto">Nos vemos muy pronto.</div>
+        <div class="circulo-img">
+          <!-- REEMPLAZA CON TU IMAGEN 4 -->
+          <span>[Tu Imagen 4 aquí]</span>
+        </div>
+      </div>
+      <div class="eyebrow">¡ES UN SÍ!</div>
+      <h1>¡Tenemos una cita!</h1>
+
+      <div class="ticket">
+        <div class="ticket-top">
+          <span>TÚ + YO</span>
+          <span>♥</span>
+          <span>ADMITEN DOS</span>
+        </div>
+        <div class="ticket-dato">
+          <div class="ticket-label">📅 Fecha</div>
+          <div class="ticket-valor" id="resumen-fecha">-</div>
+        </div>
+        <div class="ticket-dato">
+          <div class="ticket-label">🎟️ Plan</div>
+          <div class="ticket-valor" id="resumen-plan">-</div>
+        </div>
+        <div style="font-size: 0.72rem; text-align: center; border-top: 1.5px dashed var(--tinta); padding-top: 10px; opacity: 0.8;">
+          Un día para guardar en el corazón.
+        </div>
+      </div>
+
+      <button class="btn btn-si" style="width: 100%; max-width: none; margin-top: 18px;" onclick="reiniciar()">Volver a empezar ↻</button>
+    </section>
+  </main>
+
+  <footer>
+    <span class="dot activo" id="dot-1">1</span>
+    <span class="dot" id="dot-2">2</span>
+    <span class="dot" id="dot-3">3</span>
+    <span class="dot" id="dot-4">4</span>
+  </footer>
+
+  <script>
+    // --- LÓGICA DEL BOTÓN "NO" EVASIVO ---
+    const btnNo = document.getElementById('btn-no');
+    const globoP1 = document.getElementById('globo-p1');
+    const msgEsquive = document.getElementById('mensaje-esquive');
+    let intentosNo = 0;
+    const frasesEsquive = [
+      "¿Segura? Piénsalo bien...",
+      "¡Ese botón no funciona hoy!",
+      "Intenta con el otro botón",
+      "¡Casi! Pero mejor di que sí"
+    ];
+
+    let offX = 0, offY = 0;
+
+    function moverBotonNo() {
+      intentosNo++;
+      const r = btnNo.getBoundingClientRect();
+      const margen = 12;
+      // Rango permitido para que el botón nunca salga de la pantalla
+      const minX = Math.max(-110, margen - (r.left - offX));
+      const maxX = Math.min(110, window.innerWidth - margen - (r.right - offX));
+      const minY = Math.max(-70, margen - (r.top - offY));
+      const maxY = Math.min(70, window.innerHeight - margen - (r.bottom - offY));
+      offX = minX + Math.random() * (maxX - minX);
+      offY = minY + Math.random() * (maxY - minY);
+
+      btnNo.style.transform = `translate(${offX}px, ${offY}px) rotate(${offX * 0.1}deg)`;
+      msgEsquive.textContent = frasesEsquive[intentosNo % frasesEsquive.length];
+    }
+
+    btnNo.addEventListener('mouseover', moverBotonNo);
+    btnNo.addEventListener('click', moverBotonNo);
+    btnNo.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moverBotonNo();
+    }, { passive: false });
+
+    // --- NAVEGACIÓN ENTRE PASOS ---
+    let fechaElegida = "";
+    let planesElegidos = [];
+    const DIAS_DISPONIBLES = [19, 20]; // Diciembre 2026
+
+    function irAPaso(num) {
+      document.querySelectorAll('.paso').forEach(p => p.classList.remove('activo'));
+      document.getElementById(`paso-${num}`).classList.add('activo');
+
+      document.querySelectorAll('.dot').forEach((d, idx) => {
+        d.classList.toggle('activo', idx < num);
+      });
+
+      if (num === 4) {
+        document.getElementById('resumen-fecha').textContent = fechaElegida;
+        document.getElementById('resumen-plan').textContent = planesElegidos.join(', ');
+        
+        // Guarda automáticamente en tu Google Sheet
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run.guardarCita(fechaElegida, planesElegidos.join(', '));
+        }
+      }
+    }
+
+    // --- CALENDARIO DINÁMICO ---
+    let fechaActual = new Date(2026, 11, 1); // Diciembre 2026
+    const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    const diasSemana = ["L", "M", "X", "J", "V", "S", "D"];
+
+    function renderCalendario() {
+      const grid = document.getElementById('grid-calendario');
+      const titulo = document.getElementById('mes-anio');
+      grid.innerHTML = '';
+
+      const anio = fechaActual.getFullYear();
+      const mes = fechaActual.getMonth();
+      titulo.textContent = `${meses[mes]} ${anio}`;
+
+      diasSemana.forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'cal-dia-nombre';
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+
+      let primerDia = new Date(anio, mes, 1).getDay();
+      primerDia = primerDia === 0 ? 6 : primerDia - 1; // Ajuste para empezar en Lunes
+      const diasEnMes = new Date(anio, mes + 1, 0).getDate();
+
+      for (let i = 0; i < primerDia; i++) {
+        const vacio = document.createElement('div');
+        vacio.className = 'cal-dia vacio';
+        grid.appendChild(vacio);
+      }
+
+      for (let d = 1; d <= diasEnMes; d++) {
+        const diaEl = document.createElement('div');
+        diaEl.textContent = d;
+        const disponible = anio === 2026 && mes === 11 && DIAS_DISPONIBLES.includes(d);
+        if (disponible) {
+          diaEl.className = 'cal-dia disponible';
+          diaEl.setAttribute('role', 'button');
+          diaEl.tabIndex = 0;
+          const elegir = () => {
+            document.querySelectorAll('.cal-dia').forEach(x => x.classList.remove('seleccionado'));
+            diaEl.classList.add('seleccionado');
+            fechaElegida = `${d} de ${meses[mes].toLowerCase()} de ${anio}`;
+            const btn = document.getElementById('btn-continuar-fecha');
+            btn.disabled = false;
+            btn.classList.add('listo');
+          };
+          diaEl.onclick = elegir;
+          diaEl.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(); } };
+        } else {
+          diaEl.className = 'cal-dia deshabilitado';
+          diaEl.setAttribute('aria-disabled', 'true');
+        }
+        grid.appendChild(diaEl);
+      }
+    }
+
+    function cambiarMes(delta) {
+      // Por ahora solo diciembre 2026 está disponible
+      return;
+    }
+
+    // --- SELECCIÓN DE PLAN ---
+    function seleccionarPlan(elemento, nombrePlan) {
+      const activo = elemento.classList.toggle('seleccionado');
+      elemento.setAttribute('aria-checked', activo);
+      if (activo) {
+        planesElegidos.push(nombrePlan);
+      } else {
+        planesElegidos = planesElegidos.filter(p => p !== nombrePlan);
+      }
+      const btn = document.getElementById('btn-continuar-plan');
+      btn.disabled = planesElegidos.length === 0;
+      btn.classList.toggle('listo', planesElegidos.length > 0);
+    }
+
+    // Agrega el cuadro de check a cada plan y permite marcar con teclado
+    document.querySelectorAll('.plan-item').forEach(el => {
+      const check = document.createElement('span');
+      check.className = 'check';
+      check.setAttribute('aria-hidden', 'true');
+      el.appendChild(check);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
+
+    function reiniciar() {
+      btnNo.style.transform = 'none';
+      offX = 0; offY = 0;
+      intentosNo = 0;
+      // Limpiar selecciones
+      fechaElegida = "";
+      planesElegidos = [];
+      document.querySelectorAll('.cal-dia').forEach(x => x.classList.remove('seleccionado'));
+      document.querySelectorAll('.plan-item').forEach(x => { x.classList.remove('seleccionado'); x.setAttribute('aria-checked', 'false'); });
+      ['btn-continuar-fecha', 'btn-continuar-plan'].forEach(id => {
+        const b = document.getElementById(id);
+        b.disabled = true;
+        b.classList.remove('listo');
+      });
+      irAPaso(1);
+    }
+
+    renderCalendario();
+  </script>
+</body>
+</html>
