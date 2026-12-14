@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F6EFE6">
-  <title>Una Invitación Para Milena</title>
+  <title>Invitación Para Milena</title>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -498,7 +498,7 @@
 <body>
 
   <header>
-    <span>Una Salida.</span>
+    <span>Salida.</span>
     <span class="badge-top">EDICIÓN CUMPLEAÑOS</span>
   </header>
 
@@ -513,7 +513,7 @@
         </div>
       </div>
       <div class="eyebrow">___PREGUNTA___</div>
-      <h1>¿Quieres salir conmigo?</h1>
+      <h1>¿Quieres escaparte conmigo?</h1>
       <p class="subtitulo">Algo pequeño.<br>Pero divertido, si es contigo.</p>
       
       <div class="botones-pregunta">
@@ -570,14 +570,14 @@
     <!-- PASO 4: TICKET FINAL -->
     <section id="paso-4" class="paso">
       <div class="avatar-box">
-        <div class="globo-texto">Nos vemos muy pronto.</div>
+        <div class="globo-texto">Nos vemos.</div>
         <div class="circulo-img">
           <img src="imagen4.svg" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
           <span style="display:none;">[imagen4.svg]</span>
         </div>
       </div>
       <div class="eyebrow">¡ES UN SÍ!</div>
-      <h1>¡Tenemos una cita!</h1>
+      <h1>¡Tenemos una plan!</h1>
 
       <div class="ticket">
         <div class="ticket-top">
@@ -594,7 +594,7 @@
           <div class="ticket-valor" id="resumen-plan">-</div>
         </div>
         <div style="font-size: 0.72rem; text-align: center; border-top: 1.5px dashed var(--tinta); padding-top: 10px; opacity: 0.8;">
-          Un día para guardar en el corazón.
+          Espero que todo salga bien 😢.
         </div>
       </div>
 
@@ -616,7 +616,7 @@
     const msgEsquive = document.getElementById('mensaje-esquive');
     let intentosNo = 0;
     const frasesEsquive = [
-      "¿Segura? Piénsalo bien...",
+      "Piénsalo bien...",
       "¡Ese botón no funciona hoy!",
       "Intenta con el otro botón",
       "¡Casi! Pero mejor di que sí"
@@ -741,8 +741,8 @@
       { nombre: "Megabatidos proteicos",         puntos: 9,  emoji: "🥤", desc: "Bien cargados",                     color: "--card-crema" },
       { nombre: "Frappes Proteicos",             puntos: 8,  emoji: "🧋", desc: "Fríos y cremosos",                  color: "--card-menta" },
       { nombre: "Avena Trasnochada",             puntos: 4,  emoji: "🥣", desc: "Lista desde la noche anterior",     color: "--card-rosa" },
-      { nombre: "(Propio) Torta Helada Proteica",puntos: 4,  emoji: "🍨", desc: "Hecha por mí",                      color: "--card-lila" },
-      { nombre: "(Propio) Waffles",              puntos: 4,  emoji: "🧇", desc: "Hechos por mí",                     color: "--card-azul" },
+      { nombre: "(Propio) Torta Helada Proteica",puntos: 4,  emoji: "🍨", desc: "Hecha por mí", grupo: "propio",                      color: "--card-lila" },
+      { nombre: "(Propio) Waffles",              puntos: 4,  emoji: "🧇", desc: "Hechos por mí", grupo: "propio",                     color: "--card-azul" },
       { nombre: "Cine",                          puntos: 9,  emoji: "🎬", desc: "Me dices cuál película",            color: "--card-crema" },
       { nombre: "Schweppes Limón",               puntos: 3,  emoji: "🍋", desc: "Bien helada",                       color: "--card-menta" },
       { nombre: "Sorpresa Secreta 1",            puntos: 27, emoji: "🎁", desc: "No te puedo decir nada...",         color: "--card-rosa" },
@@ -753,6 +753,13 @@
 
     let seleccion = new Set(); // índices de PLANES elegidos
     const textoOtro = { valor: "" };
+
+    // true si ya hay otro plan del mismo grupo elegido (los "(Propio)" solo permiten uno)
+    function bloqueadoPorGrupo(i) {
+      const g = PLANES[i].grupo;
+      if (!g || seleccion.has(i)) return false;
+      return [...seleccion].some(j => PLANES[j].grupo === g);
+    }
 
     function puntosUsados() {
       let t = 0;
@@ -826,6 +833,7 @@
         seleccion.delete(i);
       } else {
         if (puntosUsados() + PLANES[i].puntos > LIMITE_PUNTOS) return; // sin puntos suficientes
+        if (bloqueadoPorGrupo(i)) return; // solo un (Propio)
         seleccion.add(i);
         if (PLANES[i].otro) {
           const inp = document.querySelector('.plan-otro-input');
@@ -841,7 +849,7 @@
       document.querySelectorAll('.plan-item').forEach(el => {
         const i = +el.dataset.indice;
         const activo = seleccion.has(i);
-        const sinPuntos = !activo && PLANES[i].puntos > restantes;
+        const sinPuntos = !activo && (PLANES[i].puntos > restantes || bloqueadoPorGrupo(i));
         if (!activo && !sinPuntos) hayDisponibles = true;
         el.classList.toggle('seleccionado', activo);
         el.classList.toggle('deshabilitado', sinPuntos);
