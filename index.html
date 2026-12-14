@@ -97,7 +97,7 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .globo-texto {
@@ -108,20 +108,30 @@
       font-size: 0.78rem;
       font-weight: 600;
       margin-bottom: 4px;
+      position: relative;
       z-index: 2;
       box-shadow: 2px 2px 0px var(--tinta);
     }
 
-    /* Las imágenes SVG ya incluyen su propio círculo rosa.
-       Medidas del SVG: viewBox 0 0 310 385 (proporción 4:5) */
+    /* Las imágenes SVG ya incluyen su propio círculo rosa (viewBox 310x385).
+       Se recorta el espacio sobrante arriba/abajo con márgenes negativos.
+       Ajusta --recorte-arriba y --recorte-abajo (en % del ancho) si quieres más o menos. */
+    :root {
+      --img-w: 155px;
+      --recorte-arriba: 0.16;
+      --recorte-abajo: 0.12;
+    }
+
     .circulo-img {
-      width: 155px;
+      width: var(--img-w);
       aspect-ratio: 310 / 385;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       font-size: 0.75rem;
       font-weight: 600;
+      margin-top: calc(var(--img-w) * var(--recorte-arriba) * -1);
+      margin-bottom: calc(var(--img-w) * var(--recorte-abajo) * -1);
     }
 
     .circulo-img img {
@@ -369,6 +379,38 @@
       opacity: 0.8;
     }
 
+    .plan-item.deshabilitado {
+      background: #E4E1DE !important;
+      opacity: 0.55;
+      filter: grayscale(1);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .plan-item .emoji { font-size: 1.3rem; flex: none; }
+
+    .plan-otro-input {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      border: var(--borde);
+      border-radius: 8px;
+      background: #FFF;
+      color: var(--tinta);
+    }
+
+    .plan-item.seleccionado .plan-otro-input { display: block; }
+
+    .aviso-puntos {
+      font-size: 0.75rem;
+      margin-top: 10px;
+      opacity: 0.75;
+      min-height: 1em;
+    }
+
     /* Ticket Final (Paso 4) */
     .ticket {
       background-color: var(--ticket-amarillo);
@@ -437,18 +479,18 @@
 
     @media (max-width: 380px) {
       h1 { font-size: 1.7rem; }
-      .circulo-img { width: 180px; }
+      :root { --img-w: 140px; }
       .btn { padding: 12px 16px; }
     }
 
     @media (min-width: 768px) {
       h1 { font-size: 2.4rem; }
       .subtitulo { font-size: 1rem; }
-      .circulo-img { width: 240px; }
+      :root { --img-w: 220px; }
     }
 
     @media (max-height: 640px) {
-      .circulo-img { width: 140px; }
+      :root { --img-w: 125px; }
       .subtitulo { margin-bottom: 14px; }
     }
   </style>
@@ -517,45 +559,10 @@
       </div>
       <div class="eyebrow">___PLAN___</div>
       <h1>¿Qué te gustaría hacer?</h1>
-      <p class="subtitulo">Puedes marcar todas las que quieras.</p>
+      <p class="subtitulo">Elige los que gustes, tienes puntos limitados.</p>
 
-      <div class="lista-planes">
-        <div class="plan-item" role="checkbox" aria-checked="false" tabindex="0" style="background: var(--card-lila);" onclick="seleccionarPlan(this, 'Cena romántica')">
-          <span>🥔</span>
-          <div>
-            <div class="plan-titulo">Salchipapa x2</div>
-            <div class="plan-desc">Con sus cremas</div>
-          </div>
-        </div>
-        <div class="plan-item" role="checkbox" aria-checked="false" tabindex="0" style="background: var(--card-azul);" onclick="seleccionarPlan(this, 'Noche de cine')">
-          <span>🎬</span>
-          <div>
-            <div class="plan-titulo">Cine</div>
-            <div class="plan-desc">Me dices cuál película</div>
-          </div>
-        </div>
-        <div class="plan-item" role="checkbox" aria-checked="false" tabindex="0" style="background: var(--card-crema);" onclick="seleccionarPlan(this, 'Café y paseo')">
-          <span>☕</span>
-          <div>
-            <div class="plan-titulo">Torta Fit</div>
-            <div class="plan-desc">Con un frappe para acompañar</div>
-          </div>
-        </div>
-        <div class="plan-item" role="checkbox" aria-checked="false" tabindex="0" style="background: var(--card-menta);" onclick="seleccionarPlan(this, 'Picnic')">
-          <span>🧺</span>
-          <div>
-            <div class="plan-titulo">Picnic</div>
-            <div class="plan-desc">Un rato al aire libre</div>
-          </div>
-        </div>
-        <div class="plan-item" role="checkbox" aria-checked="false" tabindex="0" style="background: var(--card-rosa);" onclick="seleccionarPlan(this, 'Sorpréndeme')">
-          <span>✨</span>
-          <div>
-            <div class="plan-titulo">Regalo Sorpresa</div>
-            <div class="plan-desc">Confío</div>
-          </div>
-        </div>
-      </div>
+      <div class="lista-planes" id="lista-planes"></div>
+      <p class="aviso-puntos" id="aviso-puntos" aria-live="polite"></p>
 
       <button class="btn btn-full" id="btn-continuar-plan" onclick="irAPaso(4)" disabled>¡Hecho! →</button>
     </section>
@@ -642,7 +649,6 @@
 
     // --- NAVEGACIÓN ENTRE PASOS ---
     let fechaElegida = "";
-    let planesElegidos = [];
     // Pega aquí la URL de tu Apps Script (termina en /exec)
     const URL_SCRIPT = "https://script.google.com/macros/s/AKfycby6iT6tY4rl64IcDiF6_0h1FCwPLIrrPgGkk4jke89Kje4s0ZIuHTYVBysbxV_l_s8/exec";
     const DIAS_DISPONIBLES = [19, 20]; // Diciembre 2026
@@ -657,7 +663,7 @@
 
       if (num === 4) {
         document.getElementById('resumen-fecha').textContent = fechaElegida;
-        document.getElementById('resumen-plan').textContent = planesElegidos.join(', ');
+        document.getElementById('resumen-plan').textContent = planesFinales().join(', ');
         
         // Guarda automáticamente en tu Google Sheet
         enviarRespuesta();
@@ -727,29 +733,135 @@
     }
 
     // --- SELECCIÓN DE PLAN ---
-    function seleccionarPlan(elemento, nombrePlan) {
-      const activo = elemento.classList.toggle('seleccionado');
-      elemento.setAttribute('aria-checked', activo);
-      if (activo) {
-        planesElegidos.push(nombrePlan);
-      } else {
-        planesElegidos = planesElegidos.filter(p => p !== nombrePlan);
-      }
-      const btn = document.getElementById('btn-continuar-plan');
-      btn.disabled = planesElegidos.length === 0;
-      btn.classList.toggle('listo', planesElegidos.length > 0);
+    // Los puntos NO se muestran en pantalla (es secreto). Límite total: 30.
+    const LIMITE_PUNTOS = 30;
+    const PLANES = [
+      { nombre: "Salchipapas",                   puntos: 7,  emoji: "🍟", desc: "Con sus cremas",                    color: "--card-lila" },
+      { nombre: "Torta Fit",                     puntos: 14, emoji: "🍰", desc: "Con un frappe para acompañar",      color: "--card-azul" },
+      { nombre: "Megabatidos proteicos",         puntos: 9,  emoji: "🥤", desc: "Bien cargados",                     color: "--card-crema" },
+      { nombre: "Frappes Proteicos",             puntos: 8,  emoji: "🧋", desc: "Fríos y cremosos",                  color: "--card-menta" },
+      { nombre: "Avena Trasnochada",             puntos: 4,  emoji: "🥣", desc: "Lista desde la noche anterior",     color: "--card-rosa" },
+      { nombre: "(Propio) Torta Helada Proteica",puntos: 4,  emoji: "🍨", desc: "Hecha por mí",                      color: "--card-lila" },
+      { nombre: "(Propio) Waffles",              puntos: 4,  emoji: "🧇", desc: "Hechos por mí",                     color: "--card-azul" },
+      { nombre: "Cine",                          puntos: 9,  emoji: "🎬", desc: "Me dices cuál película",            color: "--card-crema" },
+      { nombre: "Schweppes Limón",               puntos: 3,  emoji: "🍋", desc: "Bien helada",                       color: "--card-menta" },
+      { nombre: "Sorpresa Secreta 1",            puntos: 27, emoji: "🎁", desc: "No te puedo decir nada...",         color: "--card-rosa" },
+      { nombre: "Sorpresa Secreta 2",            puntos: 6,  emoji: "🤫", desc: "Confía en mí",                      color: "--card-lila" },
+      { nombre: "Helado Griego",                 puntos: 5,  emoji: "🍦", desc: "Cremoso y saludable",               color: "--card-azul" },
+      { nombre: "Otro",                          puntos: 25, emoji: "✍️", desc: "Escribe lo que se te ocurra",       color: "--card-crema", otro: true }
+    ];
+
+    let seleccion = new Set(); // índices de PLANES elegidos
+    const textoOtro = { valor: "" };
+
+    function puntosUsados() {
+      let t = 0;
+      seleccion.forEach(i => t += PLANES[i].puntos);
+      return t;
     }
 
-    // Agrega el cuadro de check a cada plan y permite marcar con teclado
-    document.querySelectorAll('.plan-item').forEach(el => {
-      const check = document.createElement('span');
-      check.className = 'check';
-      check.setAttribute('aria-hidden', 'true');
-      el.appendChild(check);
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    function planesFinales() {
+      return [...seleccion].sort((a, b) => a - b).map(i => {
+        const p = PLANES[i];
+        if (p.otro) return `Otro: ${textoOtro.valor.trim()}`;
+        return p.nombre;
       });
-    });
+    }
+
+    function renderPlanes() {
+      const cont = document.getElementById('lista-planes');
+      cont.innerHTML = '';
+      PLANES.forEach((p, i) => {
+        const el = document.createElement('div');
+        el.className = 'plan-item';
+        el.dataset.indice = i;
+        el.setAttribute('role', 'checkbox');
+        el.setAttribute('aria-checked', 'false');
+        el.tabIndex = 0;
+        el.style.background = `var(${p.color})`;
+
+        const emoji = document.createElement('span');
+        emoji.className = 'emoji';
+        emoji.textContent = p.emoji;
+
+        const info = document.createElement('div');
+        const t = document.createElement('div');
+        t.className = 'plan-titulo';
+        t.textContent = p.nombre;
+        const d = document.createElement('div');
+        d.className = 'plan-desc';
+        d.textContent = p.desc;
+        info.append(t, d);
+
+        if (p.otro) {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'plan-otro-input';
+          inp.placeholder = 'Escríbelo aquí...';
+          inp.maxLength = 80;
+          inp.setAttribute('aria-label', 'Escribe tu plan');
+          inp.addEventListener('click', e => e.stopPropagation());
+          inp.addEventListener('keydown', e => e.stopPropagation());
+          inp.addEventListener('input', () => { textoOtro.valor = inp.value; actualizarPlanes(); });
+          info.appendChild(inp);
+        }
+
+        const check = document.createElement('span');
+        check.className = 'check';
+        check.setAttribute('aria-hidden', 'true');
+
+        el.append(emoji, info, check);
+        el.addEventListener('click', () => alternarPlan(i));
+        el.addEventListener('keydown', (e) => {
+          if (e.target !== el) return;
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternarPlan(i); }
+        });
+        cont.appendChild(el);
+      });
+      actualizarPlanes();
+    }
+
+    function alternarPlan(i) {
+      if (seleccion.has(i)) {
+        seleccion.delete(i);
+      } else {
+        if (puntosUsados() + PLANES[i].puntos > LIMITE_PUNTOS) return; // sin puntos suficientes
+        seleccion.add(i);
+        if (PLANES[i].otro) {
+          const inp = document.querySelector('.plan-otro-input');
+          setTimeout(() => inp && inp.focus(), 0);
+        }
+      }
+      actualizarPlanes();
+    }
+
+    function actualizarPlanes() {
+      const restantes = LIMITE_PUNTOS - puntosUsados();
+      let hayDisponibles = false;
+      document.querySelectorAll('.plan-item').forEach(el => {
+        const i = +el.dataset.indice;
+        const activo = seleccion.has(i);
+        const sinPuntos = !activo && PLANES[i].puntos > restantes;
+        if (!activo && !sinPuntos) hayDisponibles = true;
+        el.classList.toggle('seleccionado', activo);
+        el.classList.toggle('deshabilitado', sinPuntos);
+        el.setAttribute('aria-checked', activo);
+        el.setAttribute('aria-disabled', sinPuntos);
+        el.tabIndex = sinPuntos ? -1 : 0;
+      });
+
+      const otroIdx = PLANES.findIndex(p => p.otro);
+      const otroVacio = seleccion.has(otroIdx) && textoOtro.valor.trim() === '';
+      const btn = document.getElementById('btn-continuar-plan');
+      const ok = seleccion.size > 0 && !otroVacio;
+      btn.disabled = !ok;
+      btn.classList.toggle('listo', ok);
+
+      const aviso = document.getElementById('aviso-puntos');
+      if (otroVacio) aviso.textContent = 'Escribe qué quieres en "Otro".';
+      else if (seleccion.size > 0 && !hayDisponibles) aviso.textContent = 'Ya usaste todos tus puntos.';
+      else aviso.textContent = '';
+    }
 
     function enviarRespuesta() {
       if (!URL_SCRIPT.startsWith('http')) {
@@ -762,7 +874,7 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           fecha: fechaElegida,
-          plan: planesElegidos.join(', '),
+          plan: planesFinales().join(', '),
           intentosNo: intentosNo
         })
       }).catch(err => console.error('No se pudo guardar:', err));
@@ -774,9 +886,10 @@
       intentosNo = 0;
       // Limpiar selecciones
       fechaElegida = "";
-      planesElegidos = [];
+      seleccion = new Set();
+      textoOtro.valor = "";
       document.querySelectorAll('.cal-dia').forEach(x => x.classList.remove('seleccionado'));
-      document.querySelectorAll('.plan-item').forEach(x => { x.classList.remove('seleccionado'); x.setAttribute('aria-checked', 'false'); });
+      renderPlanes();
       ['btn-continuar-fecha', 'btn-continuar-plan'].forEach(id => {
         const b = document.getElementById(id);
         b.disabled = true;
@@ -786,6 +899,7 @@
     }
 
     renderCalendario();
+    renderPlanes();
   </script>
 </body>
 </html>
